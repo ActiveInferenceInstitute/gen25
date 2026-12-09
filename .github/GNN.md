@@ -21,4 +21,7 @@ Repository `*.gnn.md` sketches take precedence; without any, the gate fetches th
 upstream `input/gnn_files/basics/static_perception.md` exemplar. This is a pipeline
 baseline, not an authored gen25 model or scientific/native-execution qualification.
 Offline inputs and no-install regression selections:
-[`../docs/gnn-conformance.md`](../docs/gnn-conformance.md).
+[`../docs/gnn-conformance.md`](../docs/gnn-conformance.md). The acceptance tests in
+[`../tests/test_gnn_conformance.py`](../tests/test_gnn_conformance.py) skip with an
+explicit message when `GNN_BOOTSTRAP`, `GNN_SOURCE_MANIFEST`, `GNN_TEST_SOURCE_ROOT`
+or `GNN_TEST_SPEC` is unset; `./run.sh gnn` still fails without them.

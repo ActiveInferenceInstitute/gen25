@@ -87,11 +87,14 @@ python -B -m unittest discover -s tests -p test_gnn_conformance.py -k SourceAdmi
 python -B -m unittest discover -s tests -p test_gnn_conformance.py -k InstalledAdmissionTests -v
 ```
 
-Both require `GNN_BOOTSTRAP`, `GNN_SOURCE_MANIFEST`, `GNN_TEST_SOURCE_ROOT`,
-`GNN_TEST_SPEC` and its `GNN_TEST_SPEC_SHA256`. The installed selection additionally
-requires `GNN_TEST_INSTALLED_PYTHON` naming a genuine exact-pin installed runtime.
-Missing prerequisites are not a pass. Do not synthesize package metadata, substitute a
-parser, install implicitly or count source-mode success as installed acceptance.
+Both require `GNN_BOOTSTRAP`, `GNN_SOURCE_MANIFEST`, `GNN_TEST_SOURCE_ROOT` and
+`GNN_TEST_SPEC`. The installed selection additionally requires
+`GNN_TEST_INSTALLED_PYTHON` naming a genuine exact-pin installed runtime. When any of
+the four primary variables is unset, both classes skip with an explicit message, so
+`./run.sh check` works in a fresh clone without producer material. A skip is not a
+pass, and `./run.sh gnn` does not skip: it remains strict and fails when the reviewed
+resources are absent. Do not synthesize package metadata, substitute a parser, install
+implicitly or count source-mode success as installed acceptance.
 
 ## Adding a sketch
 

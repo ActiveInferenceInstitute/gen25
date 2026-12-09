@@ -26,9 +26,12 @@ Change a check in `run.sh`, never in the workflow.
 There is no separate type-checker arm. `./run.sh test` runs the maintenance and GNN
 regressions with real temporary files, Git indexes, processes and pinned parser/checker
 calls. The checker must return exactly `True`, not the warning result `2`.
-Tests run offline without implicit installation, but require Python, bash, Git,
-`dirname` and the reviewed GNN resources and prepared runtimes documented in
-[`gnn-conformance.md`](gnn-conformance.md). Missing resources fail rather than skip.
+Tests run offline without implicit installation, but the GNN acceptance classes need
+the reviewed producer resources and prepared runtimes documented in
+[`gnn-conformance.md`](gnn-conformance.md). When `GNN_BOOTSTRAP`,
+`GNN_SOURCE_MANIFEST`, `GNN_TEST_SOURCE_ROOT` or `GNN_TEST_SPEC` is unset, those classes
+skip with an explicit message so this arm stays runnable offline without producer
+material. The `gnn` arm does not skip: it fails when the resources are absent.
 
 The `links` arm checks the **tracked** file list rather than walking the checkout. That
 keeps a local run identical to CI and keeps it away from `.venv/gnn`, where the GNN arm
@@ -53,7 +56,7 @@ the required context.
 | --- | --- |
 | `lint`, `links` | `node`/`npx`, `git`, `python3` (reads the tool pins) |
 | `counts` | `python3`, `git` |
-| `test` | Python, bash, Git, `dirname`; independently reviewed GNN resources and prepared source/installed runtimes |
+| `test` | Python, bash, Git, `dirname`; the GNN acceptance classes skip unless the reviewed producer variables in [`gnn-conformance.md`](gnn-conformance.md) are set |
 | `gnn` | Prepared Python and reviewed bootstrap/manifest; default provisioning or exemplar acquisition also needs network/`uv` |
 
 The Node tools are pinned in [`../scripts/gate_tools.json`](../scripts/gate_tools.json)

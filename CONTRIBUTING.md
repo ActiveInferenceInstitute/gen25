@@ -29,6 +29,25 @@ inputs and prepared runtimes, not a substitute parser or implicit installation.
 See [`docs/RUN_GUIDE.md`](docs/RUN_GUIDE.md) and
 [`docs/gnn-conformance.md`](docs/gnn-conformance.md).
 
+## GNN producer resources
+
+`tests/test_gnn_conformance.py` exercises the pinned producer with real files,
+processes and parser/checker calls. It reads four environment variables:
+
+| Variable | Selects |
+| --- | --- |
+| `GNN_BOOTSTRAP` | the reviewed standalone bootstrap script |
+| `GNN_SOURCE_MANIFEST` | the complete source manifest whose digests the bootstrap verifies |
+| `GNN_TEST_SOURCE_ROOT` | the complete `gnn` package matching the manifest |
+| `GNN_TEST_SPEC` | the qualified `*.gnn.md` syntax input |
+
+When any of them is unset, the acceptance classes skip with a message naming the
+missing variables: `./run.sh check` and `./run.sh test` stay runnable offline
+without producer material. That skip is not a pass — `./run.sh gnn` remains
+strict and fails when the producer resources are absent. To run the acceptance
+tests, also set `GNN_PYTHON` to a prepared interpreter with the pinned parser's
+dependencies, and `GNN_TEST_INSTALLED_PYTHON` for the installed-mode selection.
+
 ## How to contribute
 
 1. Create a branch off `main`: `git checkout -b <your-branch>`.
