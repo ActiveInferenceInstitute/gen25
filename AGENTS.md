@@ -58,7 +58,8 @@ The Node tools are pinned in [`scripts/gate_tools.json`](scripts/gate_tools.json
 fetched by `npx`. There is no separate type-checker arm. `./run.sh test` runs maintenance
 and GNN regressions. Maintenance tests need Python, bash and Git; GNN tests additionally
 need the independently reviewed resources and prepared runtimes in
-[`docs/gnn-conformance.md`](docs/gnn-conformance.md).
+[`docs/gnn-conformance.md`](docs/gnn-conformance.md), and skip with an explicit message
+when those variables are unset. `./run.sh gnn` stays strict and fails instead of skipping.
 No-install source proof is not installed-origin, hosted, native or scientific proof.
 CI's `markdown-link-check` job runs `links`, `lint`, `counts --check` and `test`;
 the `gnn-conformance` job runs `gnn`. Hosted reviewed-resource delivery remains required.
